@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Floodlit Football</title>
+<meta name="claude:search" content="Gioco di calcio 3D per telefono, in italiano, giocato in orizzontale con levetta e tre pulsanti. Crei il tuo club, scali otto divisioni, giochi coppe, draft e amichevoli contro squadre della Premier League, compri giocatori, usi allenatori e ingrandisci lo stadio. Simile a Dream League Soccer, senza multiplayer. I menu prendono i colori del club.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0c111b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Floodlit">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="Campo di calcio"></canvas>
+  <div id="dip"></div>
+  <main id="ui"><div id="boot"><h1>Floodlit Football</h1><p id="bootmsg">Accendiamo i riflettori…</p></div></main>
+  <section id="hud" hidden>
+    <div id="sb"><b id="sb-h"></b><strong id="sb-s">0–0</strong><b id="sb-a"></b><span id="sb-t">00:00</span></div>
+    <button id="pausebtn" aria-label="Metti in pausa"><i></i><i></i></button>
+    <div id="cap" role="status"></div><div id="so" hidden></div><p id="tuffo">Levetta su o giù: scegli dove tuffarti</p>
+    <canvas id="radar" width="220" height="146" aria-hidden="true"></canvas>
+    <div id="who"><b></b><div class="en"><i></i></div><div class="sp"><u></u></div></div>
+    <div id="pow"><i></i></div>
+    <div id="stickzone"></div><div id="stick"><div id="nub"></div></div><div id="swipe"></div>
+    <div class="pad">
+      <button data-k="sprint"><span>Scatto</span></button><button data-k="pass"><span>Passa</span></button><button data-k="shoot"><span>Tira</span></button>
+      <button data-k="through"><span>Filtra</span></button><button data-k="lob"><span>Lancio</span></button><button data-k="skill"><span>Finta</span></button>
+    </div>
+    <button id="skip" hidden>Replay. Tocca per saltare</button>
+  </section>
+  <section id="panel" hidden></section>
+  <div id="toast" role="status"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
