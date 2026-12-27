@@ -3,7 +3,7 @@ import { CLUBS, SQUAD_DATE } from './data.js';
 import * as C from './career.js';
 import { FORMATIONS, fit, aiLevel } from './sim.js';
 import { View, SKIN, HAIR, defaultLook, lum, colDist, SNAP, N, F, learnLooks } from './view.js';
-import { CUTS, BEARDS } from './player.js';
+import { CUTS, BEARDS, loadBody } from './player.js';
 import { Match, Input, STAGE } from './match.js';
 import * as A from './audio.js';
 const $ = s => document.querySelector(s), ui = $('#ui'), panel = $('#panel'), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), nf = n => Math.round(n).toLocaleString('it-IT', { useGrouping: 'always' });
@@ -28,7 +28,7 @@ const me = () => ({ name: S.name, code: S.code, home: S.kit, away: S.away }), cl
 /* ---------- scena 3D dei menu ---------- */
 let snap = new Float32Array(SNAP), menuCam = { mode: 'menu', cut: true, shift: 0, dist: 5.3 }; const SUIT = ['#1b2436', '#2b2b2e', '#5a4632', '#5b1424', '#e8e2d4'];
 function scene(k, cap, mgr, shift, dist = 5.3) {
-  const p = C.pl(S, cap); view.stadiumLevel(5); view.setActor(0, { kit: k, num: p.num, name: p.n, look: (S && S.looks[cap]) || defaultLook(cap), h: 1 }); view.setActor(1, { kit: [SUIT[mgr.suit || 0], k[0], SUIT[mgr.suit || 0], '#111111', 'x'], num: 0, suit: true, look: { skin: mgr.skin ?? 1, hair: mgr.hair ?? 1, style: mgr.style ?? 0 }, h: .985 }); view.dress(k, [k[1], k[0]], [S ? S.name : 'Il tuo club', 'Floodlit Football']);
+  const p = C.pl(S, cap); view.stadiumLevel(5); view.setActor(0, { kit: k, num: p.num, name: p.n, look: (S && S.looks[cap]) || defaultLook(cap), h: 1, hero: 1 }); view.setActor(1, { kit: [SUIT[mgr.suit || 0], k[0], SUIT[mgr.suit || 0], '#111111', 'x'], hero: 1, num: 0, suit: true, look: { skin: mgr.skin ?? 1, hair: mgr.hair ?? 1, style: mgr.style ?? 0 }, h: .985 }); view.dress(k, [k[1], k[0]], [S ? S.name : 'Il tuo club', 'Floodlit Football']);
   for (let i = 0; i < N; i++) { snap[i * F] = i === 1 ? -.75 : 0; snap[i * F + 1] = i === 0 ? .42 : i === 1 ? -.5 : 95; snap[i * F + 8] = snap[i * F + 9] = 1; } snap[3] = .1; snap[F + 3] = -.12; snap[N * F] = .2; snap[N * F + 1] = .11; snap[N * F + 2] = .8; view.excite = .3; Object.assign(menuCam, { cut: true, shift, dist });
 }
 
@@ -173,6 +173,7 @@ addEventListener('resize', size); document.addEventListener('fullscreenchange', 
 let lt = 0; const SHOW = { crea: 1, home: 1, club: 1 }; function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.05, (now - lt) / 1000 || 0); lt = now; if (match) { if (dt > 0 && dt < .05 && !match.paused) view.pace(dt, size.w, size.h); match.frame(now); } else if (SHOW[screen]) view.draw(snap, snap, 1, dt, menuCam, {}); }
 async function boot() {
   try { await Promise.race([document.fonts.load('800 40px Archivo'), new Promise(r => setTimeout(r, 1500))]); } catch { }
+  try { await loadBody(); } catch (e) { console.error(e); $('#bootmsg').textContent = 'Non riesco a caricare i giocatori. Controlla la connessione e riapri il gioco.'; return; }
   try { view = new View($('#cv'), opts.quality); } catch (e) { console.error(e); $('#bootmsg').textContent = 'Questo browser non riesce a mostrare la grafica 3D. Prova Safari o Chrome su un telefono più recente.'; return; }
   input = new Input(); applyOpts(); size(); go(S ? 'home' : 'crea'); requestAnimationFrame(loop); if ('serviceWorker' in navigator && window.top === window && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
