@@ -3,8 +3,8 @@ import { Sim, DT, PX } from './sim.js';
 import { View, capture, SNAP, colDist, lum, defaultLook } from './view.js';
 import * as A from './audio.js';
 const $ = s => document.querySelector(s), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-export const rotated = () => document.documentElement.classList.contains('rot');
-export const local = e => rotated() ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY };
+export const STAGE = { k: 1, rot: false, w: 0 }; // scala e rotazione correnti dello schermo
+export const local = e => STAGE.rot ? { x: e.clientY / STAGE.k, y: (STAGE.w - e.clientX) / STAGE.k } : { x: e.clientX / STAGE.k, y: e.clientY / STAGE.k };
 const GK = [['#e4ee3f', '#1a1a1a'], ['#18a558', '#0c2b19'], ['#ef7a1a', '#1a1a1a'], ['#8f55d6', '#f0e8ff'], ['#25b7cc', '#0a2b33'], ['#f29bc1', '#1a1a1a']];
 
 export function kits(h, a) {
