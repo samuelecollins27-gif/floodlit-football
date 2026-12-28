@@ -1,6 +1,6 @@
 // Genera sw.js: elenco dei file e versione calcolata dal contenuto. Da rilanciare dopo ogni modifica.
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
-const root='.',h=createHash('sha1'),files=fs.readdirSync(root,{recursive:true}).map(f=>f.replaceAll(path.sep,'/')).filter(f=>fs.statSync(path.join(root,f)).isFile()&&f!=='sw.js'&&!/^(\.|tools\/|tests\/|shots\/|node_modules\/|package|[^\/]*\.md$)/.test(f)&&!/\.txt$/.test(f)).sort();
+const root='.',h=createHash('sha1'),files=fs.readdirSync(root,{recursive:true}).map(f=>f.replaceAll(path.sep,'/')).filter(f=>fs.statSync(path.join(root,f)).isFile()&&f!=='sw.js'&&!/^(\.|docs\/|tools\/|tests\/|shots\/|node_modules\/|package|[^\/]*\.md$)/.test(f)&&!/\.txt$/.test(f)).sort();
 for(const f of files)h.update(f).update(fs.readFileSync(path.join(root,f)));
 fs.writeFileSync(path.join(root,'sw.js'),`// Generato da tools/build-sw.mjs
 const V = 'floodlit-${h.digest('hex').slice(0,10)}', FILES = ${JSON.stringify(['./',...files])};
