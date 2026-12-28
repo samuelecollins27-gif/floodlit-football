@@ -3,14 +3,15 @@
 Gioco di calcio 3D per telefono, originale e non ufficiale. HTML, CSS e JavaScript a moduli, senza compilazione. Testi e risposte in italiano.
 
 ## Cartelle
-- Cartella principale: il gioco, cioè quello che va online. `sim.js` regole e fisica, `match.js` partita e regia, `view.js` stadio e telecamere, `player.js` corpi e animazioni, `career.js` carriera, `main.js` menu, `audio.js` suoni sintetizzati, `body.bin` corpi 3D.
+- Cartella principale: il gioco, cioè quello che va online. `sim.js` regole e fisica, `match.js` partita e regia, `view.js` stadio e telecamere, `player.js` corpi e animazioni, `stadium.js` tribune, pubblico e cielo, `career.js` carriera, `main.js` menu, `cards.js` ritratti e disegni, `audio.js` suoni sintetizzati, `body.bin` corpi 3D.
 - `tools/`: `serve.mjs` server locale, `build-sw.mjs` cache offline, `build-body.mjs` corpi da MakeHuman (CC0), `build-data.mjs` rose, `icons.mjs` icone.
 - `tests/`: prove.
 
 ## Comandi
-- Avvio: `node tools/serve.mjs`, poi http://localhost:4173
-- Regole e carriera: `node --test tests/career.test.mjs tests/rules.test.mjs`
-- Prove nel browser: serve `playwright-core` nella cartella indicata da `PW`, più Microsoft Edge, e la cartella `shots/` per le schermate. `node tests/telefoni.mjs`, `node tests/browser.mjs <crea|menu|lega|rigori|tocco|offline|punizione>`, `node tests/perf.mjs`
+- Avvio: `node tools/serve.mjs`, poi http://localhost:4173 (altra porta con la variabile `PORT`, letta anche dalle prove)
+- Regole e carriera: `node --test tests/*.test.mjs`
+- Prove nel browser: serve `playwright-core` nella cartella indicata da `PW`, più Microsoft Edge, e la cartella `shots/` per le schermate. `node tests/telefoni.mjs`, `node tests/browser.mjs <crea|menu|lega|rigori|tocco|offline|punizione|regia>`, `node tests/perf.mjs`
+- Movimenti e volti: `node tests/moto.mjs [secondi] [seme]`, `node tests/face.mjs <file> [tutti|aspetti|livelli]`
 - Dopo ogni modifica al gioco: `node tools/build-sw.mjs`
 
 ## Online
